@@ -22,16 +22,12 @@ public class Day08 {
             long index = i;
 
             // reverse engineer the characters by triangular numbers
-            long kStart = getCreationStep(index);
-            for (long k = kStart; k >= 1; k--) {
+            while (index >= seed.length()) {
+                long k = getCreationStep(index);
                 long prevLen = seed.length() + (k * (k - 1)) / 2;
-
-                // Only apply step k's transformation if index falls inside the affected range
-                if (index >= prevLen) {
-                    long shift = index - prevLen;
-                    long subStart = k - 1;
-                    index = subStart + (k - 1 - shift);
-                }
+                long shift = index - prevLen;
+                long subStart = k - 1;
+                index = subStart + (k - 1 - shift);
             }
             sb.append(seed.charAt((int) index));
         }
